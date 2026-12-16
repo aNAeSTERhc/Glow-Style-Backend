@@ -15,4 +15,8 @@ const sequelize = new Sequelize(
   }
 );
 
+sequelize.authenticate()
+  .then(() => console.log('Conexión a TiDB exitosa'))
+  .catch((error) => console.error('ERROR DETALLADO DE TI DB:', error));
+
 module.exports = sequelize;
